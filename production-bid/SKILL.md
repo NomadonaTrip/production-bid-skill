@@ -29,7 +29,10 @@ Ask the user for the following if not already stated:
 
 1. **City and Country** of production (required for labor/material cost research)
 2. **Intended delivery format**: Theatrical / Streaming / Broadcast / Festival
-3. For episodic: **number of episodes** and **runtime per episode**
+3. **Primary release territory**: Where will this project be distributed? (e.g., Nigeria, West Africa, Pan-African, North America, Europe, Global). This drives quality benchmarks and supervision requirements — a project produced in Lagos for Netflix global has different pipeline needs than one produced in Lagos for African broadcast.
+4. For episodic: **number of episodes** and **runtime per episode**
+
+**Do not proceed past Step 1 until all four items are confirmed.**
 
 ---
 
@@ -43,9 +46,9 @@ Analyze the script structure:
 
 **If episodic**: confirm episode count with user. The bid will be structured per-episode with a series-level asset amortization layer.
 
-### 2B — Production Type Detection
+### 2B — Production Type Detection (HITL Gate — mandatory)
 
-Read the script for visual and technical language clues:
+Read the script for visual and technical language clues and make a best guess:
 
 | Type | Indicators |
 |------|-----------|
@@ -54,21 +57,39 @@ Read the script for visual and technical language clues:
 | **Hybrid** | Live action with animated sequences, VFX-heavy with live plate photography |
 | **VFX-Heavy Live Action** | Treat as live action but flag VFX shots as a major cost driver |
 
-→ If **Animation**, proceed to Step 3.
-→ If **Live Action**, skip to Step 4L (Live Action Asset & Department Breakdown).
-→ If **Hybrid**, flag animation segments for animation-style pipeline treatment and route non-animated elements through Step 4L.
+**Present your assessment to the user and wait for explicit confirmation before proceeding.** Use this format:
+
+> "Based on the script, I'm reading this as **[TYPE]**. Here's why: [cite 2–3 specific script cues]. Is this correct, or should I adjust?"
+
+**Do not proceed until the user confirms the production type.**
+
+→ If **Animation** (confirmed), proceed to Step 3.
+→ If **Live Action** (confirmed), skip to Step 4L (Live Action Asset & Department Breakdown).
+→ If **Hybrid** (confirmed), flag animation segments for animation-style pipeline treatment and route non-animated elements through Step 4L.
 
 ---
 
-## Step 3: Animation Classification
+## Step 3: Animation Classification (HITL Gate — mandatory)
 
 **Read `references/animation-pipelines.md` now.**
 
 Classify the animation style using the detection signals in that file. Options include: CGI/3D, 2D Traditional/Digital, **Anime**, Cutout/Limited, Stop Motion, Hybrid 2D/3D, Mixed Media, Motion Graphics.
 
-Confirm with user before proceeding:
+**Present your classification to the user and wait for explicit confirmation.** Use this format:
 
-> "Based on the script, this reads as [STYLE] animation. Does that match your intended look?"
+> "Based on the script, this reads as **[STYLE]** animation. Here's what I'm picking up on: [cite specific cues]. The options are:
+> 1. CGI / 3D
+> 2. 2D Traditional / Digital
+> 3. Anime
+> 4. Cutout / Limited
+> 5. Stop Motion
+> 6. Hybrid 2D/3D
+> 7. Mixed Media
+> 8. Motion Graphics
+>
+> Is **[STYLE]** correct, or would you like to select a different style?"
+
+**Do not proceed until the user confirms the animation style.**
 
 **If Anime**: note that the pipeline uses Japanese production structure (genga/douga/sakkan). Ask whether in-between animation will be outsourced and to which country — this significantly affects cost.
 
@@ -176,17 +197,34 @@ Using the city and country provided by the user, identify:
 
 For Sub-Saharan Africa and Asia, use the detailed sub-regional tables. State which row of the regional table you are applying and note it in the spreadsheet.
 
-### Step 6B: Web-Search Current Rates
+### Step 6B: Web-Search Current Rates (mandatory — do not hallucinate)
 
-Web-search current production labor rates for the stated city and country:
+**Every rate used in the bid must be grounded in real, sourced data.** Web-search current production labor rates for the stated city and country:
 - `animation studio hourly rates [city] [country] [current year]`
 - `film production crew rates [city] [country]`
 - `VFX artist rates [city] [country]`
 - `union / guild minimum rates [relevant guild] [country] [current year]`
+- `[specific role] salary [city] [country] [current year]`
 
-Collect rates for all roles relevant to the production type. Apply the Rate Index only if live data cannot be found.
+For every rate:
+1. **Record the source URL and date** in the spreadsheet
+2. **Cross-reference at least two sources** where possible
+3. If a rate cannot be verified through web search, **flag it explicitly** in the spreadsheet with: `⚠ UNVERIFIED — insufficient data for [role] in [city/country]. Using regional estimate based on [Rate Index row]. Verify before finalizing bid.`
+4. **Never silently fall back to estimates.** If data for a region is sparse, state this clearly to the user: "I was unable to find reliable rate data for [roles] in [city/country]. The following cells use regional index estimates and should be independently verified."
 
-**Note the source URL and date of every researched rate in the spreadsheet.** If rates cannot be verified, use the Rate Index formula and flag clearly with a disclaimer.
+Apply the Rate Index from Part 1 only as a last resort when web search yields no results. The Rate Index is a rough guide, not a substitute for real market data.
+
+### Step 6C: Release Territory Quality Calibration
+
+Using the **primary release territory** from Step 1 and the **production location**, determine whether the bid needs to account for quality benchmarking to the release market's standards:
+
+- If the production location and release territory are in the **same market tier** (e.g., produced in Nigeria, released in Africa), use local pipeline norms.
+- If the release territory demands a **higher technical standard** than the production location's typical output (e.g., produced in Lagos, released globally on a major streamer), the bid must account for:
+  - Senior supervision roles sourced from or benchmarked to the release territory's industry standards
+  - Additional QC passes and revision rounds
+  - Possible outsourcing of technically demanding pipeline stages (e.g., compositing, color grading, sound mix) to facilities that meet the release territory's deliverable specs
+
+**Web-search the supervision and senior talent rates for the release territory** using the same sourcing rules as Step 6B. Add these as line items in the bid, clearly labeled as release-territory-driven costs.
 
 ---
 
