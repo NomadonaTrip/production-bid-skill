@@ -53,10 +53,10 @@ You can also target a specific agent or install globally:
 
 ```bash
 # Install globally (available across all projects)
-npx skills add owner/production-bid --global
+npx skills add NomadonaTrip/production-bid --global
 
 # List skills in the repo without installing
-npx skills add owner/production-bid --list
+npx skills add NomadonaTrip/production-bid --list
 ```
 
 ### Option 2: Manual clone
@@ -64,7 +64,7 @@ npx skills add owner/production-bid --list
 Clone the repo and copy the skill directory into your agent's skills location:
 
 ```bash
-git clone https://github.com/owner/production-bid.git
+git clone https://github.com/NomadonaTrip/production-bid.git
 cp -r production-bid/production-bid/ ~/.claude/skills/production-bid/
 ```
 
