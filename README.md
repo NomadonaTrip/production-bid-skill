@@ -20,19 +20,19 @@ Upload or paste a production script, creative brief, or storyboard and get a str
 
 ## Supported production types
 
-| Type | Coverage |
-|------|----------|
-| **CGI / 3D Animation** | Full pipeline: concept, modeling, rigging, texturing, surfacing, lookdev, groom |
-| **2D Traditional / Digital** | Character design, background painting, animation rate (FSPD), clean-up, compositing |
-| **Anime** | Japanese pipeline: genga/douga/sakkan, per-cut estimation, outsourcing rate tables |
-| **Cutout / Limited** | Puppet rig builds, swap libraries, Harmony/Spine/AE pipelines |
-| **Stop Motion** | Puppet fabrication, set construction, maintenance budgets, frame capture rates |
-| **Live Action** | Department-by-department breakdown (camera, art, G&E, sound, stunts, etc.), shoot day estimation |
-| **Motion Graphics** | Style frames, icon/illustration libraries, kinetic typography, After Effects/C4D pipelines |
-| **Hybrid / VFX-Heavy** | Mixed routing — animation pipeline for animated segments, department breakdown for live action |
-| **TV Commercial** | All of the above + talent buyout/usage fees, deliverable multiplication, agency fees, AICP-aligned sections |
-| **Social / Digital Ad** | Compressed timelines, multi-aspect-ratio delivery, platform-specific versioning |
-| **Branded Content** | Longer-form ad content with storytelling structure + ad cost overlays |
+| Type                         | Coverage                                                                                                    |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| **CGI / 3D Animation**       | Full pipeline: concept, modeling, rigging, texturing, surfacing, lookdev, groom                             |
+| **2D Traditional / Digital** | Character design, background painting, animation rate (FSPD), clean-up, compositing                         |
+| **Anime**                    | Japanese pipeline: genga/douga/sakkan, per-cut estimation, outsourcing rate tables                          |
+| **Cutout / Limited**         | Puppet rig builds, swap libraries, Harmony/Spine/AE pipelines                                               |
+| **Stop Motion**              | Puppet fabrication, set construction, maintenance budgets, frame capture rates                              |
+| **Live Action**              | Department-by-department breakdown (camera, art, G&E, sound, stunts, etc.), shoot day estimation            |
+| **Motion Graphics**          | Style frames, icon/illustration libraries, kinetic typography, After Effects/C4D pipelines                  |
+| **Hybrid / VFX-Heavy**       | Mixed routing — animation pipeline for animated segments, department breakdown for live action              |
+| **TV Commercial**            | All of the above + talent buyout/usage fees, deliverable multiplication, agency fees, AICP-aligned sections |
+| **Social / Digital Ad**      | Compressed timelines, multi-aspect-ratio delivery, platform-specific versioning                             |
+| **Branded Content**          | Longer-form ad content with storytelling structure + ad cost overlays                                       |
 
 ## Regional coverage
 
@@ -50,10 +50,8 @@ All rates are web-searched at bid time. The regional tables serve as fallbacks o
 ### Option 1: npx (recommended)
 
 ```bash
-npx skills add anthropics/production-bid
+npx skills add NomadonaTrip/production-bid
 ```
-
-> Replace `anthropics/production-bid` with your actual `owner/repo` once published.
 
 You can also target a specific agent or install globally:
 
