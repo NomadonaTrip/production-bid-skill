@@ -1,6 +1,8 @@
 # production-bid
 
-A Claude Code skill for bidding film and animation productions from a script.
+An [Agent Skill](https://agentskills.io) for bidding film and animation productions from a script.
+
+Works with Claude Code, Cursor, Gemini CLI, and any agent that supports the Agent Skills open standard.
 
 Upload or paste a production script and get a structured cost estimate: asset breakdowns, manhour calculations, department budgets, production schedules, and a formatted `.xlsx` bid document — all calibrated to your production location and release market.
 
@@ -39,23 +41,40 @@ All rates are web-searched at bid time. The regional tables serve as fallbacks o
 
 ## Install
 
-### Option 1: Clone into your skills directory
+### Option 1: npx (recommended)
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/production-bid.git ~/.claude/skills/production-bid
+npx skills add anthropics/production-bid
 ```
 
-### Option 2: Manual copy
+> Replace `anthropics/production-bid` with your actual `owner/repo` once published.
 
-Download or clone this repo, then copy the `production-bid/` directory:
+You can also target a specific agent or install globally:
 
 ```bash
-cp -r production-bid/ ~/.claude/skills/production-bid/
+# Install globally (available across all projects)
+npx skills add owner/production-bid --global
+
+# List skills in the repo without installing
+npx skills add owner/production-bid --list
+```
+
+### Option 2: Manual clone
+
+Clone the repo and copy the skill directory into your agent's skills location:
+
+```bash
+git clone https://github.com/owner/production-bid.git
+cp -r production-bid/production-bid/ ~/.claude/skills/production-bid/
 ```
 
 ### Verify
 
 After install, the skill appears in your Claude Code skill list. It triggers automatically on phrases like "bid this script", "production budget", "animation budget", or "how much will this cost to produce". You can also invoke it directly with `/production-bid`.
+
+### Compatibility
+
+This skill follows the [Agent Skills specification](https://agentskills.io/specification) and works with any compatible agent. It has been tested with Claude Code.
 
 ## Usage
 

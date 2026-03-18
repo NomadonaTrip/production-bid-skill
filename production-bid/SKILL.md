@@ -2,6 +2,11 @@
 name: production-bid
 description: >
   Full-pipeline film and animation production bidding skill. Use this skill whenever a user uploads or pastes a production script and wants a cost estimate, bid, budget breakdown, manhour estimate, or schedule. Trigger on any mention of: "script breakdown", "production bid", "animation budget", "film estimate", "episode budget", "how much will this cost to produce", "bid this script", or any request to analyze a script for production purposes. Also trigger when the user mentions an animation style (CGI, stop motion, 2D, cutout) in the context of production costs. Always use this skill even if the user just says "break down this script" — they almost certainly need the full bid workflow.
+license: MIT
+compatibility: Requires web search access for rate research. Works best with agents that support PDF reading and spreadsheet generation (xlsx).
+metadata:
+  author: production-bid
+  version: "0.1.0"
 ---
 
 # Production Bid Skill
