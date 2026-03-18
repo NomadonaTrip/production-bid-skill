@@ -3,7 +3,7 @@ name: production-bid
 description: >
   Full-pipeline production bidding skill for film, episodic, and commercial/ad projects. Use this skill whenever a user uploads or pastes a production script, creative brief, or storyboard and wants a cost estimate, bid, budget breakdown, manhour estimate, or schedule. Trigger on any mention of: "script breakdown", "production bid", "animation budget", "film estimate", "episode budget", "commercial bid", "ad budget", "how much will this cost to produce", "bid this script", "bid this ad", "TV spot budget", "social video cost", or any request to analyze a script or brief for production purposes. Also trigger when the user mentions an animation style (CGI, stop motion, 2D, cutout, motion graphics) in the context of production costs or when they mention ad formats (TV spot, social video, branded content, explainer). Always use this skill even if the user just says "break down this script" or "bid this commercial" — they almost certainly need the full bid workflow.
 license: MIT
-compatibility: Requires web search access for rate research. Works best with agents that support PDF reading and spreadsheet generation (xlsx).
+compatibility: Requires code execution environment. Web search access needed for rate research (falls back to regional index tables without it). Works best with agents that support PDF reading and spreadsheet generation (xlsx). Compatible with Claude.ai, Claude Code, Claude Agent SDK, and other Agent Skills-compatible tools.
 metadata:
   author: production-bid
   version: "0.1.0"

@@ -63,7 +63,18 @@ npx skills add NomadonaTrip/production-bid --global
 npx skills add NomadonaTrip/production-bid --list
 ```
 
-### Option 2: Manual clone
+### Option 2: Claude.ai (web interface)
+
+Requires a Pro, Max, Team, or Enterprise plan with code execution enabled.
+
+1. Download [`production-bid.zip`](https://github.com/NomadonaTrip/production-bid/releases) from the latest release (or zip the `production-bid/` directory yourself)
+2. Go to **claude.ai > Settings > Features**
+3. Upload the zip file
+4. The skill activates automatically when you upload a script and ask for a bid
+
+> **Note**: Web search availability on claude.ai depends on your plan and admin settings. If web search is unavailable, rate research (Step 6B) will fall back to the regional index tables and flag all rates as unverified.
+
+### Option 3: Manual clone (Claude Code)
 
 Clone the repo and copy the skill directory into your agent's skills location:
 
@@ -74,11 +85,16 @@ cp -r production-bid/production-bid/ ~/.claude/skills/production-bid/
 
 ### Verify
 
-After install, the skill appears in your Claude Code skill list. It triggers automatically on phrases like "bid this script", "production budget", "animation budget", "commercial bid", "ad budget", "TV spot budget", or "how much will this cost to produce". You can also invoke it directly with `/production-bid`.
+After install, the skill triggers automatically on phrases like "bid this script", "production budget", "animation budget", "commercial bid", "ad budget", "TV spot budget", or "how much will this cost to produce". In Claude Code, you can also invoke it directly with `/production-bid`.
 
 ### Compatibility
 
-This skill follows the [Agent Skills specification](https://agentskills.io/specification) and works with any compatible agent. It has been tested with Claude Code.
+This skill follows the [Agent Skills specification](https://agentskills.io/specification) and works across:
+
+- **Claude.ai** — upload as zip via Settings > Features (Pro/Max/Team/Enterprise)
+- **Claude Code** — install via npx or manual clone
+- **Claude Agent SDK** — place in `.claude/skills/` and add `"Skill"` to `allowed_tools`
+- **Cursor, Gemini CLI, and other Agent Skills-compatible tools**
 
 ## Usage
 
