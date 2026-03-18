@@ -203,6 +203,57 @@ Treat as CGI for environments and stop motion/2D for character pipeline, then ad
 
 ---
 
+### Motion Graphics / Kinetic Typography
+
+The dominant animation style for commercial/ad work, explainer videos, and branded content. Shape-driven, text-driven, or data-driven — minimal or no character animation.
+
+#### Style Detection Signals
+- Logo animation, brand identity motion, kinetic text
+- Abstract shapes, geometric patterns, data visualization
+- Explainer / educational content with diagrams
+- Product feature callouts with animated icons
+- No characters or very simple iconographic figures
+
+#### Asset Build Pipeline
+
+**Design System / Style Frame**
+1. **Style Frame Design** — 2–4 key frames establishing visual language, color palette, typography
+2. **Icon / Illustration Library** — custom icons, illustrated elements
+3. **Typography Selection & Motion Rules** — font choices, animation behavior per text level
+
+**Element Build Pipeline**
+1. **Icon / Graphic Design** — vector illustrations, product diagrams
+2. **Layout Design** — composition per scene, grid system
+3. **Color & Typography Spec** — approved palette, font hierarchy
+
+**Animation Pipeline (per scene)**
+1. **Storyboard / Animatic** — timing pass with placeholder graphics
+2. **Design Build** — finalized graphics per scene
+3. **Animation** — keyframed motion (After Effects, Cinema 4D, Blender)
+4. **Sound Design Sync** — motion tied to audio hits
+5. **Compositing / Export** — final render, format variants
+
+#### Manhour Estimates (per 30-second spot, N. America baseline)
+
+| Sub-Task | Base Manhours |
+|----------|--------------|
+| Style frame design (2–4 frames) | 12–20 hrs |
+| Storyboard / animatic | 8–16 hrs |
+| Icon / illustration library (10–20 elements) | 16–30 hrs |
+| Scene design (per scene, 4–8 scenes typical) | 4–8 hrs each |
+| Animation (per scene) | 6–12 hrs each |
+| Sound design sync | 4–8 hrs |
+| Compositing / final render | 4–8 hrs |
+| **TOTAL (30s spot, 6 scenes)** | **~80–160 hrs** |
+
+Supporting character (simple figure/icon with motion): 8–16 hrs build + rig.
+
+#### Tools
+- After Effects (dominant), Cinema 4D, Blender, Cavalry, Rive
+- Figma / Illustrator for design, imported to motion tools
+
+---
+
 ## Complexity Multipliers
 
 Apply these multipliers to base manhour estimates from `bid-frameworks.md`:

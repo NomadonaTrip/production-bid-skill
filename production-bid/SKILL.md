@@ -1,7 +1,7 @@
 ---
 name: production-bid
 description: >
-  Full-pipeline film and animation production bidding skill. Use this skill whenever a user uploads or pastes a production script and wants a cost estimate, bid, budget breakdown, manhour estimate, or schedule. Trigger on any mention of: "script breakdown", "production bid", "animation budget", "film estimate", "episode budget", "how much will this cost to produce", "bid this script", or any request to analyze a script for production purposes. Also trigger when the user mentions an animation style (CGI, stop motion, 2D, cutout) in the context of production costs. Always use this skill even if the user just says "break down this script" — they almost certainly need the full bid workflow.
+  Full-pipeline production bidding skill for film, episodic, and commercial/ad projects. Use this skill whenever a user uploads or pastes a production script, creative brief, or storyboard and wants a cost estimate, bid, budget breakdown, manhour estimate, or schedule. Trigger on any mention of: "script breakdown", "production bid", "animation budget", "film estimate", "episode budget", "commercial bid", "ad budget", "how much will this cost to produce", "bid this script", "bid this ad", "TV spot budget", "social video cost", or any request to analyze a script or brief for production purposes. Also trigger when the user mentions an animation style (CGI, stop motion, 2D, cutout, motion graphics) in the context of production costs or when they mention ad formats (TV spot, social video, branded content, explainer). Always use this skill even if the user just says "break down this script" or "bid this commercial" — they almost certainly need the full bid workflow.
 license: MIT
 compatibility: Requires web search access for rate research. Works best with agents that support PDF reading and spreadsheet generation (xlsx).
 metadata:
@@ -11,45 +11,61 @@ metadata:
 
 # Production Bid Skill
 
-A structured workflow for bidding film and episodic productions — with deep specialization in animation.
+A structured workflow for bidding film, episodic, and commercial/ad productions — with deep specialization in animation and advertising.
 
 ## Step 0: Read the Reference Files
 
-Before proceeding, read both reference files:
+Before proceeding, read the relevant reference files:
 - `references/animation-pipelines.md` — animation style detection + per-style asset build pipelines
 - `references/bid-frameworks.md` — manhour estimation logic, schedule structure, rate research guidance
+- `references/ad-commercial-frameworks.md` — ad format definitions, talent buyout rates, agency fees, deliverable multiplication, AICP section mapping (read this if the project is a commercial or ad)
 
 ---
 
-## Step 1: Ingest the Script
+## Step 1: Ingest the Script or Brief
 
-The script will arrive as either:
+The input will arrive as one of:
 - **PDF upload** — read from `/mnt/user-data/uploads/`, extract text
 - **Pasted text** — already in the conversation
+- **Creative brief** — 1–2 pages describing mood, product, call-to-action (common for ads)
+- **Storyboard** — panel-by-panel visual breakdown (common for ads)
+- **Shot list** — bullet points describing scenes (common for ads)
 
-If neither is provided, ask: "Please upload your script as a PDF or paste the script text."
+If none is provided, ask: "Please upload your script, creative brief, or storyboard as a PDF, or paste the text."
 
 ### Required metadata to collect before proceeding:
 Ask the user for the following if not already stated:
 
 1. **City and Country** of production (required for labor/material cost research)
-2. **Intended delivery format**: Theatrical / Streaming / Broadcast / Festival
+2. **Intended delivery format**: Theatrical / Streaming / Broadcast / Festival / TV Commercial / Social / Digital
 3. **Primary release territory**: Where will this project be distributed? (e.g., Nigeria, West Africa, Pan-African, North America, Europe, Global). This drives quality benchmarks and supervision requirements — a project produced in Lagos for Netflix global has different pipeline needs than one produced in Lagos for African broadcast.
 4. For episodic: **number of episodes** and **runtime per episode**
 
-**Do not proceed past Step 1 until all four items are confirmed.**
+**If the project appears to be a commercial or ad** (based on delivery format, brief structure, or user statement), also collect:
+
+5. **Product or brand** being advertised
+6. **Ad format**: TV spot / Social video / Digital pre-roll / Branded content / Explainer / In-store / Other (see `references/ad-commercial-frameworks.md` Part 1 for definitions)
+7. **Target lengths**: e.g., :60 + :30 + :15 cutdowns
+8. **Required aspect ratios**: 16:9 / 9:16 / 1:1 / 4:5 (multiple selections common)
+9. **Talent usage scope**: Digital only / Local market / National / Global / Perpetual buyout
+10. **Is an agency involved?** (If yes, agency commission will be added as a line item)
+
+**Do not proceed past Step 1 until all applicable items are confirmed.**
 
 ---
 
 ## Step 2: Route to Correct Workflow
 
-### 2A — Format Detection (Film vs. Episodic)
+### 2A — Format Detection (Film vs. Episodic vs. Commercial/Ad)
 
 Analyze the script structure:
 - **Film**: Single narrative arc, one script file, feature-length (typically 60–120 pages)
 - **Episodic**: Multiple episodes, episode sluglines (e.g., "EP101", "ACT ONE"), recurring cast, series tone
+- **Commercial / Ad**: Short-form (6–120 seconds), product-focused, creative brief or storyboard format, mentions of brand, CTA, tagline, product shots, deliverable cuts
 
 **If episodic**: confirm episode count with user. The bid will be structured per-episode with a series-level asset amortization layer.
+
+**If commercial/ad**: read `references/ad-commercial-frameworks.md` now. Proceed through Step 2B (production type detection) as normal — the production type (animation, live action, hybrid) still determines the core pipeline. After completing Step 4 or 4L, also run **Step 4C** (Commercial/Ad Overlay) to add talent buyout, deliverable multiplication, agency fees, and ad-specific scheduling on top of the base breakdown.
 
 ### 2B — Production Type Detection (HITL Gate — mandatory)
 
@@ -180,6 +196,75 @@ Then proceed to **Step 6** (Labor Cost Research) and **Step 7** (Manhour & Sched
 
 ---
 
+## Step 4C: Commercial / Ad Overlay
+
+**This step runs in addition to Step 4 (animation) or Step 4L (live action) — not instead of them.** Animated ads still have characters, sets, and props. Live action ads still have departments and shoot days. Step 4C adds the ad-specific cost layers on top.
+
+**Read `references/ad-commercial-frameworks.md` now.**
+
+### Stakeholder Role (HITL Gate — mandatory)
+
+Before building ad-specific line items, ask the user:
+
+> "What is your role in this project?
+> 1. **Production company** — bidding to produce the ad
+> 2. **Ad agency** — bidding on behalf of a client, managing creative and production
+> 3. **Client / Brand** — commissioning the ad directly
+> 4. **Freelancer / Independent** — producing end-to-end
+> 5. **Other** (please describe)"
+
+**Do not proceed until the user confirms their role.** This determines:
+- Whether agency commission is included (production company bids do not include it; agency bids do)
+- Whether creative development costs are in scope
+- How approval cycles and revision rounds are structured
+
+### Product Hero Shots
+- Identify all product/brand hero moments in the script or brief
+- If physical product: estimate product photography setups (2–4 hrs per hero angle)
+- If CGI product: add to the Step 4 animation asset breakdown (model + texture + light + render: 40–80 hrs per hero product)
+
+### Talent Usage & Buyout
+For every talent role identified in Step 4 or 4L, add usage/buyout costs using Part 3 of ad-commercial-frameworks.md:
+- Map each role to a session fee tier
+- Apply the usage scope multiplier from Step 1 (digital only / local / national / global / perpetual)
+- Add P&H at 23.5% if SAG-AFTRA applies (web-search current rates)
+- Flag non-union vs. union and the cost differential
+
+### Deliverable Multiplication
+Build the deliverable matrix using Part 5 of ad-commercial-frameworks.md:
+- Length variants (from Step 1: e.g., :60 + :30 + :15)
+- Aspect ratio variants (from Step 1: e.g., 16:9 + 9:16 + 1:1)
+- **Total deliverables** = lengths × ratios × platform-specific versions
+- Each deliverable carries per-unit finishing labor: color conform, sound mix, graphics reposition, QC, export
+- Add accessibility deliverables if required (captions, audio descriptions)
+
+### Music & Sound (Ad-Specific)
+Using Part 6 of ad-commercial-frameworks.md:
+- Original composition, production library, or sync license?
+- If sync license: web-search rates for the usage scope
+- Number of music alternate versions
+- Product-specific Foley / SFX
+- Mix labor per deliverable variant
+
+### Agency & Overhead (if applicable)
+Based on stakeholder role:
+- **If agency**: add agency commission (15–20% of production budget)
+- **If production company bidding to an agency**: do not add agency commission, but budget for agency approval cycles
+- Budget **4–6 revision rounds** for ads (vs. 2–3 for film)
+- Add rush premium if timeline is accelerated (see Part 4 of ad-commercial-frameworks.md)
+
+### Ad-Specific Schedule
+Use the ad production schedule frameworks from Part 7 of ad-commercial-frameworks.md instead of the film/episodic schedule frameworks:
+- Live action ads: 4–10 weeks total
+- Animated ads: 2–16 weeks depending on animation style
+- Social-first: 1–10 days
+
+**Do not use pages-per-day for shoot day estimation on ads.** Use the scenes-and-setups formula from Part 7.
+
+After completing Step 4C, proceed to **Step 5** (Shot Analysis), **Step 6** (Labor Cost Research), and **Step 7** (Manhour & Schedule Estimation).
+
+---
+
 ## Step 5: Shot Analysis
 
 From the script, extract shot requirements:
@@ -256,10 +341,11 @@ Read `/mnt/skills/public/xlsx/SKILL.md` for technical implementation.
 Create an `.xlsx` file with the following tabs:
 
 ### Tab 1: Summary
-- Project name, format (film/episodic), animation style
+- Project name, format (film/episodic/commercial), animation style (if applicable)
 - City / country, research date
-- Total budget, total manhours, estimated schedule (weeks)
+- Total budget, total manhours, estimated schedule (weeks or days for ads)
 - High-level cost breakdown by phase (pie-ready data)
+- For ads: stakeholder role, ad format, deliverable count, talent usage scope
 
 ### Tab 2: Asset Breakdown
 Columns: `Asset Name | Category | Sub-Category | Complexity | # Variants | Sub-Tasks | Manhours per Sub-Task | Total Manhours | Unit Rate | Total Cost`
@@ -280,11 +366,22 @@ A week-by-week Gantt-style layout:
 - Columns: weeks (Week 1, Week 2 … Week N)
 - Mark cells X or shade them for active weeks
 
+### Tab 6: Talent & Usage (ads only)
+Columns: `Role | Talent Type | Session Fee | Usage Scope | Usage Multiplier | Usage Fee | P&H % | P&H Amount | Total Talent Cost`
+- One row per talent role
+- Subtotal for all talent costs
+
+### Tab 7: Deliverable Matrix (ads only)
+Columns: `Deliverable ID | Length | Aspect Ratio | Platform | Edit Labor | Color | Sound | Graphics | QC | Total Finishing Cost`
+- One row per deliverable variant
+- Grand total for all finishing costs
+
 ### Formatting
 - Professional font (Arial or Calibri)
 - Color coding: blue for hardcoded inputs, black for formulas, yellow for cells requiring user input/confirmation
 - Source notes on all researched rate cells
 - Zero formula errors before delivery
+- For ads: clearly separate production costs from talent usage costs from deliverable finishing costs
 
 ---
 
@@ -303,4 +400,7 @@ After presenting, offer:
 - **Script ambiguity**: scenes that are visually underspecified (add a complexity buffer note)
 - **Union vs. non-union**: if the city has known guild presence, flag the cost differential
 - **Episodic amortization**: always distinguish one-time series costs from recurring per-episode costs
-- **Revision rounds**: recommend building in 2–3 revision rounds per asset type in manhour estimates; note this assumption explicitly
+- **Revision rounds**: recommend building in 2–3 revision rounds per asset type for film/episodic; 4–6 for ads; note this assumption explicitly
+- **Talent usage expiration** (ads): flag when usage periods will expire and renewal fees will apply
+- **Deliverable count impact** (ads): flag when the deliverable matrix significantly multiplies post-production labor — this is often the most underestimated cost in ad bids
+- **Agency commission** (ads): clearly label whether agency fees are included or excluded from the bid total
