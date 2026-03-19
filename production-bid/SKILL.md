@@ -19,6 +19,7 @@ Before proceeding, read the relevant reference files:
 - `references/animation-pipelines.md` — animation style detection + per-style asset build pipelines
 - `references/bid-frameworks.md` — manhour estimation logic, schedule structure, rate research guidance
 - `references/ad-commercial-frameworks.md` — ad format definitions, talent buyout rates, agency fees, deliverable multiplication, AICP section mapping (read this if the project is a commercial or ad)
+- `references/spreadsheet-style-guide.md` — **mandatory** — exact colors, fonts, number formats, layout structure, and quality checklist for the output .xlsx. Read this before generating the spreadsheet.
 
 ---
 
@@ -43,12 +44,27 @@ Ask the user for the following if not already stated:
 
 **If the project appears to be a commercial or ad** (based on delivery format, brief structure, or user statement), also collect:
 
-5. **Product or brand** being advertised
-6. **Ad format**: TV spot / Social video / Digital pre-roll / Branded content / Explainer / In-store / Other (see `references/ad-commercial-frameworks.md` Part 1 for definitions)
-7. **Target lengths**: e.g., :60 + :30 + :15 cutdowns
-8. **Required aspect ratios**: 16:9 / 9:16 / 1:1 / 4:5 (multiple selections common)
-9. **Talent usage scope**: Digital only / Local market / National / Global / Perpetual buyout
-10. **Is an agency involved?** (If yes, agency commission will be added as a line item)
+5. **Client location** (city and country of the commissioning client or agency) — required to determine bid currency. Advertisers in Toronto pay very differently from advertisers in Lagos for the same deliverable.
+6. **Product or brand** being advertised
+7. **Ad format**: TV spot / Social video / Digital pre-roll / Branded content / Explainer / In-store / Other (see `references/ad-commercial-frameworks.md` Part 1 for definitions)
+8. **Target lengths**: e.g., :60 + :30 + :15 cutdowns
+9. **Required aspect ratios**: 16:9 / 9:16 / 1:1 / 4:5 (multiple selections common)
+10. **Talent usage scope**: Digital only / Local market / National / Global / Perpetual buyout
+11. **Is an agency involved?** (If yes, agency commission will be added as a line item)
+
+### Currency Determination
+
+All monetary values in the bid must be quoted in the **local currency** of the paying party:
+
+- **Commercial / Ad projects**: Use the currency of the **client location** (collected above). The client pays in their local currency — a Lagos-based brand pays in NGN, a Toronto agency pays in CAD, a London agency pays in GBP.
+- **Film / Episodic projects**: Use the currency of the **primary distribution territory**. If the distribution territory is multi-region or "Global", default to USD and confirm with the user.
+
+**Determine the bid currency now** based on the client location (ads) or distribution territory (film/episodic). Web-search the current exchange rate from USD to the bid currency (all reference baselines are in USD and must be converted). Record the exchange rate, its source, and the date in the spreadsheet.
+
+State the bid currency to the user for confirmation:
+> "Based on your [client location / distribution territory], this bid will be quoted in **[CURRENCY CODE — e.g., NGN, CAD, GBP, EUR]**. All rates and totals will be presented in [currency]. Is that correct?"
+
+If the user wants a different currency, adjust accordingly.
 
 **Do not proceed past Step 1 until all applicable items are confirmed.**
 
@@ -325,7 +341,7 @@ Using the **primary release territory** from Step 1 and the **production locatio
 Using the asset breakdown (Step 4), shot analysis (Step 5), and rates (Step 6):
 
 1. Assign manhour estimates to each asset sub-task using frameworks in the reference file
-2. Apply the city/country rates to get dollar costs per task
+2. Apply the city/country rates and convert to the **bid currency** determined in Step 1 (all reference baselines are in USD — multiply by the exchange rate)
 3. Build a production schedule:
    - **Pre-production**: design, asset builds, approvals
    - **Production**: animation, shot assembly
@@ -340,48 +356,59 @@ Read `/mnt/skills/public/xlsx/SKILL.md` for technical implementation.
 
 Create an `.xlsx` file with the following tabs:
 
+**Read `references/spreadsheet-style-guide.md` now.** Every specification below must follow the style guide exactly — colors, fonts, number formats, row banding, borders, and layout structure. The style guide is the authoritative reference for visual presentation.
+
 ### Tab 1: Summary
-- Project name, format (film/episodic/commercial), animation style (if applicable)
-- City / country, research date
-- Total budget, total manhours, estimated schedule (weeks or days for ads)
-- High-level cost breakdown by phase (pie-ready data)
-- For ads: stakeholder role, ad format, deliverable count, talent usage scope
+
+Full project metadata, currency & exchange info, cost summary with line items pulling from other tabs via cross-sheet references, overhead percentages, grand total (local currency + USD equivalent), numbered flags/notes, and rate source citations. See style guide for exact row-by-row layout.
 
 ### Tab 2: Asset Breakdown
-Columns: `Asset Name | Category | Sub-Category | Complexity | # Variants | Sub-Tasks | Manhours per Sub-Task | Total Manhours | Unit Rate | Total Cost`
 
-All totals use Excel SUM formulas, not hardcoded values.
+Columns: `Asset Name | Category | Sub-Category | Complexity | # Variants | Sub-Task | Hrs/Sub-Task | Adj Hrs (×[factor]) | Total Adj Hrs | Rate ([symbol]/hr) | Total Cost ([symbol])`
+
+- Complexity column uses colored badges (High=red, Medium=orange, Low=green)
+- All totals use Excel SUM formulas, not hardcoded values
+- Footer note row explains rate basis and sources
 
 ### Tab 3: Shot List
-Columns: `Scene # | Description | Shot Type | Complexity | Animated Seconds | Est. Manhours | Cost`
+
+Columns: `Script | Scene # | Description | Shot Type | Complexity | Anim Sec | Base Hrs | Adj Hrs (×[factor]) | Rate ([symbol]/hr) | Cost ([symbol])`
+
+- For multi-script or episodic: each script/episode gets a distinct color badge in column A
+- Per-script subtotals with SUM formulas, grand total at bottom
 
 ### Tab 4: Manhours
-Columns: `Role | Phase | Task | Manhours | Rate ($/hr) | Subtotal`
-- Grouped by Pre-production / Production / Post-production
-- Running total per phase, grand total at bottom
+
+Columns: `Role | Phase | Task Description | Base Hrs | Adj Hrs (×[factor]) | Rate ([symbol]/hr) | Subtotal ([symbol])`
+
+- Phase divider rows (PRE-PRODUCTION, PRODUCTION, POST-PRODUCTION) as section headers
+- Per-phase subtotals and grand total with SUM formulas
+- Footer note row explains rate methodology
 
 ### Tab 5: Schedule
-A week-by-week Gantt-style layout:
-- Rows: major deliverables / milestones
-- Columns: weeks (Week 1, Week 2 … Week N)
-- Mark cells X or shade them for active weeks
+
+A week-by-week Gantt-style layout with phase-colored active cells:
+- **Pre-production**: light blue `#DBEAFE`
+- **Production**: light green `#D1FAE5`
+- **Post-production**: light orange `#FED7AA`
+- **Deliverable finishing** (ads): light purple `#E9D5FF`
+- Color legend rows at the bottom of the tab
 
 ### Tab 6: Talent & Usage (ads only)
-Columns: `Role | Talent Type | Session Fee | Usage Scope | Usage Multiplier | Usage Fee | P&H % | P&H Amount | Total Talent Cost`
-- One row per talent role
-- Subtotal for all talent costs
+
+Columns: `Role | Talent Type | Session Fee ([symbol]) | Usage Scope | Usage Period | Usage Multiplier | Usage Fee ([symbol]) | P&H % | Total ([symbol])`
+
+- Footer notes explaining union status, usage terms, renewal info, and verification warnings
 
 ### Tab 7: Deliverable Matrix (ads only)
-Columns: `Deliverable ID | Length | Aspect Ratio | Platform | Edit Labor | Color | Sound | Graphics | QC | Total Finishing Cost`
-- One row per deliverable variant
-- Grand total for all finishing costs
 
-### Formatting
-- Professional font (Arial or Calibri)
-- Color coding: blue for hardcoded inputs, black for formulas, yellow for cells requiring user input/confirmation
-- Source notes on all researched rate cells
-- Zero formula errors before delivery
-- For ads: clearly separate production costs from talent usage costs from deliverable finishing costs
+Columns: `Del. ID | Script | Length | Aspect Ratio | Platform | Edit (hrs) | Color (hrs) | Sound (hrs) | Graphics (hrs) | QC (hrs) | Total Hrs | Rate ([symbol]/hr) | Total Finishing ([symbol])`
+
+- Footer note clarifies finishing scope vs. Manhours tab scope
+
+### Quality Gate
+
+Before delivering the spreadsheet, run through the **Quality Checklist** in `references/spreadsheet-style-guide.md`. Every item must pass. Zero formula errors. No default column widths. No missing borders or banding.
 
 ---
 
