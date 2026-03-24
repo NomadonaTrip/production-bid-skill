@@ -136,6 +136,29 @@ Background prop: 10 hrs total.
 | Destruction / rigid body | 45 hrs |
 | Crowd simulation (50 agents) | 40 hrs |
 
+#### CGI Shot Production — Per-Discipline Manhours (per 5-second shot)
+
+These are **shot production** hours — the work done after assets are built. Each discipline is a separate line item in the bid.
+
+| Discipline | Simple Shot | Medium Shot | Complex Shot |
+|-----------|------------|------------|-------------|
+| **Layout** | 4–6 hrs | 6–10 hrs | 10–16 hrs |
+| **Animation** | 8–16 hrs | 16–32 hrs | 32–60 hrs |
+| **FX / CFX** | 0–4 hrs | 8–16 hrs | 16–40 hrs |
+| **Lighting** | 4–6 hrs | 6–12 hrs | 12–20 hrs |
+| **Rendering** | 2–4 hrs | 4–8 hrs | 8–16 hrs |
+| **Compositing** | 4–8 hrs | 8–14 hrs | 14–24 hrs |
+
+**Shot complexity definitions:**
+- **Simple**: Static or slow camera, 1–2 characters, no FX, standard lighting
+- **Medium**: Camera move, character interaction, cloth/hair sims, atmosphere
+- **Complex**: Multi-character action, fluid/destruction FX, complex lighting setups, crowd elements
+
+**Notes:**
+- FX/CFX varies dramatically by shot — a dialogue shot with no sims may be 0 hrs; a shot with fluid simulation can exceed 60 hrs. Estimate per shot, not as an average.
+- Rendering hours are **artist time** (setup, troubleshooting, pass management, farm monitoring), not render farm wall-clock time. Farm compute costs are a separate line item.
+- These hours are **in addition to** asset build hours above. Asset builds feed into shot production.
+
 ---
 
 ### 2D Traditional / Digital Animation
@@ -475,18 +498,83 @@ For union productions: apply SAG-AFTRA, DGA, and WGA minimums. Always flag union
 
 ## Part 4: Animation Schedule Frameworks
 
-### Feature Animation
+### CGI / 3D — Schedule with Shot Production Disciplines
+
+For CGI projects, **always break shot production into its constituent disciplines** in the schedule. Do not use a single "Production Animation" line — this hides the pipeline from the client and leads to inaccurate timelines.
+
+#### Feature Animation (CGI)
 
 | Phase | Duration |
 |-------|---------|
 | Script + Storyboard | 2–4 months |
 | Design (characters, sets, props) | 4–8 months |
-| Asset Build | 6–12 months |
+| Asset Build (model, rig, texture, shade, lookdev) | 6–12 months |
+| **Shot Production:** | |
+| — Layout | 2–4 months |
+| — Animation | 4–10 months |
+| — FX / CFX | 2–6 months |
+| — Lighting | 2–4 months |
+| — Rendering | 1–3 months |
+| — Compositing | 2–4 months |
+| Post (sound, music, grade, delivery) | 3–6 months |
+| **Typical total** | **18–48 months** |
+
+#### Episodic Animation, CGI (30-min episode)
+
+| Phase | Duration |
+|-------|---------|
+| Series Design (pilot only) | 3–6 months |
+| Per-Episode Storyboard | 2–4 weeks |
+| **Per-Episode Shot Production:** | |
+| — Layout | 1–2 weeks |
+| — Animation | 3–6 weeks |
+| — FX / CFX | 2–4 weeks |
+| — Lighting | 1–3 weeks |
+| — Rendering | 1–2 weeks |
+| — Compositing | 2–3 weeks |
+| Per-Episode Post (sound, music, mix) | 2–4 weeks |
+| **Per-episode (steady state)** | **12–24 weeks** |
+
+Episodic productions stagger episodes 4–6 weeks apart. A 13-episode season runs multiple episodes in parallel.
+
+#### CGI Commercial / Ad (30-second spot)
+
+| Phase | Duration |
+|-------|---------|
+| Design + Style Frames | 1–2 weeks |
+| Asset Build | 2–4 weeks |
+| **Shot Production:** | |
+| — Layout | 1–2 weeks |
+| — Animation | 2–4 weeks |
+| — FX / CFX | 1–3 weeks |
+| — Lighting | 1–2 weeks |
+| — Rendering | 0.5–1 week |
+| — Compositing | 1–2 weeks |
+| Post (sound, music, finishing) | 1–2 weeks |
+| **Typical total** | **6–12 weeks** |
+
+#### Pipeline Overlap (CGI)
+
+Shot production disciplines overlap across shots — shot 1 may be in lighting while shot 5 is still in layout. The total calendar time is NOT the sum of all discipline durations. Typical pipeline parallelism compresses total shot production by 40–60%.
+
+In the Schedule tab, show each discipline as its own row with active-week cells overlapping to reflect this parallelism. This gives the client an accurate picture of the pipeline and reveals where departments run concurrently.
+
+### Non-CGI Animation Schedule Frameworks
+
+For 2D, anime, cutout, stop motion, and motion graphics — these styles do not have the same multi-discipline shot production pipeline as CGI. Use a simpler phase breakdown appropriate to the style:
+
+#### Feature Animation (non-CGI)
+
+| Phase | Duration |
+|-------|---------|
+| Script + Storyboard | 2–4 months |
+| Design (characters, sets, props) | 4–8 months |
+| Asset Build | 4–8 months |
 | Production Animation | 8–18 months |
 | Post (comp, sound, music, grade) | 3–6 months |
 | **Typical total** | **18–48 months** |
 
-### Episodic Animation (30-min episode)
+#### Episodic Animation, non-CGI (30-min episode)
 
 | Phase | Duration |
 |-------|---------|

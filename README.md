@@ -22,7 +22,7 @@ Upload or paste a production script, creative brief, or storyboard and get a str
 
 | Type                         | Coverage                                                                                                    |
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| **CGI / 3D Animation**       | Full pipeline: concept, modeling, rigging, texturing, surfacing, lookdev, groom                             |
+| **CGI / 3D Animation**       | Full pipeline: concept, modeling, rigging, texturing, surfacing, lookdev, groom; shot production broken out by discipline (layout, animation, FX/CFX, lighting, rendering, compositing) |
 | **2D Traditional / Digital** | Character design, background painting, animation rate (FSPD), clean-up, compositing                         |
 | **Anime**                    | Japanese pipeline: genga/douga/sakkan, per-cut estimation, outsourcing rate tables                          |
 | **Cutout / Limited**         | Puppet rig builds, swap libraries, Harmony/Spine/AE pipelines                                               |
@@ -117,14 +117,18 @@ This skill follows the [Agent Skills specification](https://agentskills.io/speci
 production-bid/
 ├── SKILL.md                             # Main skill definition (workflow logic)
 └── references/
-    ├── bid-frameworks.md                # Manhour baselines, regional calibration,
+    ├── bid-frameworks.md                # Manhour baselines (incl. per-discipline CGI
+    │                                    # shot production), regional calibration,
     │                                    # live action departments, schedule frameworks,
     │                                    # contingency, union/guild flags
     ├── animation-pipelines.md           # Style detection signals, per-style asset
-    │                                    # build pipelines, complexity multipliers
-    └── ad-commercial-frameworks.md      # Ad format definitions, talent buyout rates,
-                                         # agency fees, deliverable multiplication,
-                                         # AICP section mapping, ad schedules
+    │                                    # build pipelines, CGI shot production pipeline,
+    │                                    # complexity multipliers
+    ├── ad-commercial-frameworks.md      # Ad format definitions, talent buyout rates,
+    │                                    # agency fees, deliverable multiplication,
+    │                                    # AICP section mapping, ad schedules
+    └── spreadsheet-style-guide.md       # Colors, fonts, number formats, layout
+                                         # structure, quality checklist for .xlsx output
 ```
 
 ## How the workflow operates
@@ -148,6 +152,7 @@ Script/Brief In ──► Metadata Collection ──► Production Type Detectio
 - **Episodic budgets split amortized vs. per-episode costs.** Series assets (built once) are separated from recurring per-episode production costs.
 - **Regional tables are fallbacks, not defaults.** The Rate Index and Manhour Adjustment tables exist for regions where web search yields no results. They're always flagged when used.
 - **Ad support is an overlay, not a fork.** Animated ads still use the same character/set/prop pipeline as animated films. Live action ads still use the same department structure. The ad-specific step (4C) adds talent usage, deliverables, and agency fees on top — no duplication of core logic.
+- **CGI shot production is broken out by discipline.** Layout, animation, FX/CFX, lighting, rendering, and compositing appear as separate line items in both the manhours and schedule tabs — never collapsed into a single "animation" line. This gives the client an accurate view of the pipeline and prevents underestimation.
 - **Stakeholder role shapes the bid.** Whether you're a production company, agency, client, or freelancer determines what fee layers are included.
 
 ## Contributing

@@ -3,13 +3,14 @@ name: production-bid
 description: >
   Full-pipeline production bidding skill for film, episodic, and commercial/ad projects. Use this skill whenever a user uploads or pastes a production script, creative brief, or storyboard and wants a cost estimate, bid, budget breakdown, manhour estimate, or schedule. Trigger on any mention of: "script breakdown", "production bid", "animation budget", "film estimate", "episode budget", "commercial bid", "ad budget", "how much will this cost to produce", "bid this script", "bid this ad", "TV spot budget", "social video cost", or any request to analyze a script or brief for production purposes. Also trigger when the user mentions an animation style (CGI, stop motion, 2D, cutout, motion graphics) in the context of production costs or when they mention ad formats (TV spot, social video, branded content, explainer). Always use this skill even if the user just says "break down this script" or "bid this commercial" — they almost certainly need the full bid workflow.
 license: MIT
-compatibility: Requires code execution environment. Web search access needed for rate research (falls back to regional index tables without it). Works best with agents that support PDF reading and spreadsheet generation (xlsx). Compatible with Claude.ai, Claude Code, Claude Agent SDK, and other Agent Skills-compatible tools.
 metadata:
-  author: production-bid
-  version: "0.1.0"
+  author: Tayo Fasunon
+  version: "0.2.0"
 ---
 
 # Production Bid Skill
+
+**Compatibility:** Requires code execution environment. Web search access needed for rate research (falls back to regional index tables without it). Works best with agents that support PDF reading and spreadsheet generation (xlsx). Compatible with Claude.ai, Claude Code, Claude Agent SDK, and other Agent Skills-compatible tools.
 
 A structured workflow for bidding film, episodic, and commercial/ad productions — with deep specialization in animation and advertising.
 
@@ -289,6 +290,20 @@ From the script, extract shot requirements:
 - Any rig-specific shots (wire removal, plate compositing for hybrid)
 - For animation: estimate total seconds of finished animation by scene
 
+### CGI Shot Discipline Breakdown (mandatory for CGI / 3D projects)
+
+For every CGI project, each shot must be assessed across **all six shot production disciplines** — not just animation. Refer to the CGI Shot Production Pipeline in `references/animation-pipelines.md` and the per-discipline manhour baselines in `references/bid-frameworks.md`.
+
+For each shot, estimate hours for:
+1. **Layout** — camera, staging, blocking
+2. **Animation** — character performance, facial, lip sync
+3. **FX / CFX** — cloth, hair, particles, environmental FX (0 hrs if no sims needed)
+4. **Lighting** — per-shot lighting and atmosphere
+5. **Rendering** — artist time for setup, troubleshooting, pass management
+6. **Compositing** — multi-pass assembly, color, lens effects
+
+These six disciplines appear as separate rows in the Manhours tab and separate rows in the Schedule tab. Do not collapse them into a single "animation" or "production" line — the client needs to see the full pipeline and each discipline carries its own cost.
+
 ---
 
 ## Step 6: Regional Calibration + Labor Cost Research
@@ -382,17 +397,20 @@ Columns: `Script | Scene # | Description | Shot Type | Complexity | Anim Sec | B
 Columns: `Role | Phase | Task Description | Base Hrs | Adj Hrs (×[factor]) | Rate ([symbol]/hr) | Subtotal ([symbol])`
 
 - Phase divider rows (PRE-PRODUCTION, PRODUCTION, POST-PRODUCTION) as section headers
+- **CGI / 3D projects**: Within the PRODUCTION section, group rows by shot discipline — Layout, Animation, FX/CFX, Lighting, Rendering, Compositing — with per-discipline subtotals. Each discipline's hours come from the per-shot estimates in Step 5, summed across all shots.
 - Per-phase subtotals and grand total with SUM formulas
 - Footer note row explains rate methodology
 
 ### Tab 5: Schedule
 
 A week-by-week Gantt-style layout with phase-colored active cells:
-- **Pre-production**: light blue `#DBEAFE`
+- **Pre-production** (design, asset builds, approvals): light blue `#DBEAFE`
 - **Production**: light green `#D1FAE5`
-- **Post-production**: light orange `#FED7AA`
+- **Post-production** (sound, music, grade, delivery): light orange `#FED7AA`
 - **Deliverable finishing** (ads): light purple `#E9D5FF`
 - Color legend rows at the bottom of the tab
+
+**CGI / 3D projects — mandatory discipline rows:** For CGI projects, the Production phase must show each shot production discipline as its own row in the schedule: Layout, Animation, FX/CFX, Lighting, Rendering, Compositing. Show overlapping active-week cells to reflect pipeline parallelism (e.g., Layout weeks 5–6, Animation weeks 5–8, FX weeks 6–9, Lighting weeks 7–9, Rendering weeks 8–10, Compositing weeks 9–11). This gives the client an accurate view of the production pipeline and how departments run concurrently. Use the CGI schedule frameworks in `references/bid-frameworks.md` Part 4 for duration estimates.
 
 ### Tab 6: Talent & Usage (ads only)
 

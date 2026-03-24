@@ -59,6 +59,19 @@ Each entry below defines the **sub-tasks** required to build one asset of that t
 3. **Rendering** — separate passes (beauty, matte, AO, depth)
 4. **Compositing** — integration with character/environment renders
 
+#### CGI Shot Production Pipeline (per shot)
+
+After assets are built, every CGI shot passes through these disciplines in sequence. Each discipline is a separate department with its own crew. Shots flow through the pipeline in a waterfall — shot 1 may be in lighting while shot 5 is still in layout.
+
+**Always break these out as separate line items in the schedule and manhours tabs.** Do not collapse them into a single "animation" or "production" line.
+
+1. **Layout** — Camera placement and lens selection, character staging and rough blocking, set dressing placement, establishing shot composition and timing
+2. **Animation** — Character performance (body mechanics, acting, weight), facial animation and lip sync, secondary motion, animation director review and corrections
+3. **FX / CFX** — Character FX: cloth simulation, hair/fur dynamics, muscle/skin deformation; Environmental FX: particles, smoke, fire, water, destruction; Simulation caching and art-direction passes
+4. **Lighting** — Per-shot light rigs (key, fill, rim, practicals), shadow tuning and atmosphere, light linking (which lights affect which objects), look consistency across sequence
+5. **Rendering** — Final frame rendering: beauty pass, utility passes (depth, motion vectors, cryptomatte, AO), render troubleshooting (noise, artifacts, memory), render farm queue management
+6. **Compositing** — Multi-pass assembly, color correction and grading per shot, lens effects (DOF, bloom, flares, grain), sequence-level consistency QC, final pixel delivery
+
 ---
 
 ### 2D Traditional / Digital Animation

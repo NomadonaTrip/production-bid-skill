@@ -1,2 +1,5 @@
 project_scripts/
 *.skill
+ref_files/
+output/
+.claude/
