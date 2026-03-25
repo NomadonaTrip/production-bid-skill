@@ -4,6 +4,25 @@ This file defines the exact visual and structural standards for every `.xlsx` bi
 
 ---
 
+## Schedule-First Tab Order
+
+The spreadsheet reflects the schedule-first principle. Tabs are ordered to show the logical flow: overview → schedule → manhour detail → budget (financial interpretation).
+
+| Tab # | Name | Contains Costs? | Purpose |
+|-------|------|----------------|---------|
+| 1 | Summary | Yes (pulled from Budget tab) | Project overview + final numbers |
+| 2 | Schedule | No | Week-by-week Gantt — the foundation of the bid |
+| 3 | Manhours | No | Comprehensive manhour rollup by role/phase |
+| 4 | Asset Breakdown | No | Per-asset manhour detail |
+| 5 | Shot List | No | Per-shot manhour detail |
+| 6 | Budget | Yes | Financial interpretation of the schedule |
+| 7 | Talent & Usage (ads only) | Yes | Talent session + usage costs |
+| 8 | Deliverable Matrix (ads only) | Yes | Per-deliverable finishing costs |
+
+**Asset Breakdown, Shot List, and Manhours tabs must NEVER contain rate or cost columns.** All costs live in the Budget tab (and tabs derived from it: Talent & Usage, Deliverable Matrix).
+
+---
+
 ## Global Settings
 
 - **Font**: Arial throughout. Never use Calibri or other fonts.
@@ -98,13 +117,13 @@ Row 18: CURRENCY & EXCHANGE                                (section header)
 Rows 19–23: Currency key-value pairs
 Row 24: COST SUMMARY ([CURRENCY])                          (section header)
 Row 25: Column headers: Line Item | Amount ([symbol]) | Notes
-Rows 26–30: Line items with costs
-Row 31: SUBTOTAL (Base Production)                         (subtotal row)
-Rows 32–34: Overhead line items (management %, revision %, contingency %)
+Rows 26–30: Line items pulling from Budget tab via cross-sheet refs
+Row 31: SUBTOTAL (Base Production)                         (subtotal row — from Budget tab)
+Rows 32–34: Overhead line items (from Budget tab overhead section)
 Row 35: GRAND TOTAL ([CURRENCY])                           (title bar style)
-Row 36: [symbol] Total                                     (grand total row — green)
+Row 36: [symbol] Total                                     (grand total row — green — from Budget tab)
 Row 37: USD Equivalent                                     (amber row)
-Row 38–39: Total manhours, estimated schedule
+Row 38–39: Total manhours (from Manhours tab), estimated schedule (from Schedule tab)
 Rows 41+: IMPORTANT FLAGS & NOTES                          (section header)
 Rows 42–51: Numbered notes (alternate row banding)
 Row 53: RATE SOURCES                                       (section header)
@@ -118,6 +137,7 @@ Rows 54–59: Source citations (alternate row banding)
 
 **Cost summary formatting:**
 - Amount column: local currency number format (`\₦#,##0`, `\CA$#,##0`, etc.)
+- All cost cells use cross-sheet references to the Budget tab — no hardcoded costs
 - Notes column: 9pt, `#555555` gray, wrap text
 - Subtotal: bold, `#DDE7FF` fill
 - Grand total: 12pt bold, `#D4EDDA` green fill
@@ -125,61 +145,11 @@ Rows 54–59: Source citations (alternate row banding)
 
 **Column widths:** A=40, B=18, C=40, D=5
 
-### Tab 2: Asset Breakdown
-
-**Columns:** `Asset Name | Category | Sub-Category | Complexity | # Variants | Sub-Task | Hrs/Sub-Task | Adj Hrs (×[factor]) | Total Adj Hrs | Rate ([symbol]/hr) | Total Cost ([symbol])`
-
-**Formatting rules:**
-- Complexity column: colored bold text (High=red, Medium=orange, Low=green), centered
-- `# Variants` and `Rate` columns: blue text (hardcoded inputs)
-- `Hrs/Sub-Task`: blue text (base input)
-- `Adj Hrs`: black text, formula (`=G×[manhour_adj]`), format `0.0`
-- `Total Adj Hrs`: black text, formula (`=H×E`), format `0.0`
-- `Total Cost`: black text, formula (`=I×J`), currency format
-- Total row at bottom: bold, `#D4EDDA` green fill, SUM formulas
-- Footer note row: 9pt, `#333333`, `#FFF3CD` yellow fill, merged across all columns, explains rate basis
-
-**Column widths:** A=24, B=14, C=18, D=10, F=30, G=12, H=13, I=14, K=16
-
-### Tab 3: Shot List
-
-**Columns:** `Script | Scene # | Description | Shot Type | Complexity | Anim Sec | Base Hrs | Adj Hrs (×[factor]) | Rate ([symbol]/hr) | Cost ([symbol])`
-
-**Formatting rules:**
-- Script column (A): script badge color (white bold text on colored fill) — applies to ALL rows for that script
-- Shot Type column: bold black text
-- Complexity: colored bold text (same as asset breakdown)
-- Anim Sec and Base Hrs: blue text (inputs)
-- Adj Hrs: formula, format `0.0`
-- Rate: blue text, currency format
-- Cost: formula, currency format
-- Per-script subtotal: bold text in script's color on `#DDE7FF` fill, SUM formulas
-- Grand total: bold, `#D4EDDA` green fill
-
-**Column widths:** A=10, C=38, D=20, E=12, F=10, H=14, J=16
-
-### Tab 4: Manhours
-
-**Columns:** `Role | Phase | Task Description | Base Hrs | Adj Hrs (×[factor]) | Rate ([symbol]/hr) | Subtotal ([symbol])`
-
-**Formatting rules:**
-- Phase divider rows (PRE-PRODUCTION, PRODUCTION, POST-PRODUCTION): section header style (`#0F3460` navy fill, white bold text), merged across all columns
-- Role column: bold black text
-- Phase column: `#555555` gray text
-- Task Description: wrap text, align top
-- Base Hrs: blue text, centered (hardcoded input)
-- Adj Hrs: formula (`=D×[manhour_adj]`), format `0.0`, centered
-- Rate: blue text, centered, currency format
-- Subtotal: formula (`=E×F`), currency format
-- Per-phase subtotal: bold, `#DDE7FF` fill, SUM formula on Subtotal column
-- Grand total: bold, `#D4EDDA` green fill, SUM of phase subtotals
-- Footer note: 9pt, `#333333`, `#FFF3CD` yellow fill, explains rate methodology
-
-**Column widths:** A=26, B=16, C=42, D=10, E=14, G=16
-
-### Tab 5: Schedule
+### Tab 2: Schedule
 
 **Columns:** `Phase | Milestone / Deliverable | Week 1 | Week 2 | … | Week N`
+
+**This is the foundation of the bid.** Every cost in the Budget tab traces to an entry here.
 
 **Formatting rules:**
 - Active cells: filled block character `█` in the cell
@@ -194,19 +164,104 @@ Rows 54–59: Source citations (alternate row banding)
 - Phase column: same style as main data (bold where it's a phase label)
 - Milestone column: regular weight, wrap text
 
-### Tab 6: Talent & Usage (ads only)
+**CGI discipline rows:** For CGI projects, the Production phase must show each shot production discipline as its own row (Layout, Animation, FX/CFX, Lighting, Rendering, Compositing) with overlapping active-week cells reflecting pipeline parallelism.
 
-**Columns:** `Role | Talent Type | Session Fee ([symbol]) | Usage Scope | Usage Period | Usage Multiplier | Usage Fee ([symbol]) | P&H % | Total ([symbol])`
+### Tab 3: Manhours
+
+**Columns:** `Role | Phase | Task Description | Base Hrs | Adj Hrs (×[factor]) | Source`
+
+**No rate or cost columns.** Costs live in the Budget tab.
+
+**Formatting rules:**
+- Phase divider rows (PRE-PRODUCTION, PRODUCTION, POST-PRODUCTION): section header style (`#0F3460` navy fill, white bold text), merged across all columns
+- Role column: bold black text
+- Phase column: `#555555` gray text
+- Task Description: wrap text, align top
+- Base Hrs: blue text, centered (hardcoded input)
+- Adj Hrs: formula (`=D×[manhour_adj]`), format `0.0`, centered
+- Source column: 9pt, `#555555` gray, references the step that produced the entry
+- Per-phase subtotal: bold, `#DDE7FF` fill, SUM formula on Adj Hrs column
+- Grand total: bold, `#D4EDDA` green fill, SUM of phase subtotals
+- Footer note: 9pt, `#333333`, `#FFF3CD` yellow fill, explains manhour adjustment methodology
+
+**Column widths:** A=26, B=16, C=42, D=10, E=14, F=28
+
+### Tab 4: Asset Breakdown
+
+**Columns:** `Asset Name | Category | Sub-Category | Complexity | # Variants | Sub-Task | Hrs/Sub-Task | Adj Hrs (×[factor]) | Total Adj Hrs`
+
+**No rate or cost columns.** Costs live in the Budget tab.
+
+**Formatting rules:**
+- Complexity column: colored bold text (High=red, Medium=orange, Low=green), centered
+- `# Variants`: blue text (hardcoded input)
+- `Hrs/Sub-Task`: blue text (base input)
+- `Adj Hrs`: black text, formula (`=G×[manhour_adj]`), format `0.0`
+- `Total Adj Hrs`: black text, formula (`=H×E`), format `0.0`
+- Total row at bottom: bold, `#D4EDDA` green fill, SUM formulas
+- Footer note row: 9pt, `#333333`, `#FFF3CD` yellow fill, merged across all columns, explains manhour adjustment basis
+
+**Column widths:** A=24, B=14, C=18, D=10, F=30, G=12, H=13, I=14
+
+### Tab 5: Shot List
+
+**Columns:** `Script | Scene # | Description | Shot Type | Complexity | Anim Sec | Base Hrs | Adj Hrs (×[factor])`
+
+**No rate or cost columns.** Costs live in the Budget tab.
+
+**CGI projects add:** `| Layout Hrs | Anim Hrs | FX Hrs | Light Hrs | Render Hrs | Comp Hrs`
+
+**Formatting rules:**
+- Script column (A): script badge color (white bold text on colored fill) — applies to ALL rows for that script
+- Shot Type column: bold black text
+- Complexity: colored bold text (same as asset breakdown)
+- Anim Sec and Base Hrs: blue text (inputs)
+- Adj Hrs: formula, format `0.0`
+- Per-script subtotal: bold text in script's color on `#DDE7FF` fill, SUM formulas
+- Grand total: bold, `#D4EDDA` green fill
+
+**Column widths:** A=10, C=38, D=20, E=12, F=10, H=14
+
+### Tab 6: Budget
+
+**This is the financial interpretation of the schedule.** Every row traces to a Schedule or Manhours entry.
+
+**Columns:** `Schedule Ref | Category | Description | Adj Hrs | Rate ([symbol]/hr) | Cost ([symbol]) | Rate Source | Notes`
+
+**Formatting rules:**
+- Schedule Ref column: 9pt, `#555555` gray, references the corresponding Schedule/Manhours row
+- Category column: bold black text
+- Description: wrap text, align top
+- Adj Hrs: formula referencing Manhours tab, format `0.0`
+- Rate: blue text (researched input), currency format
+- Cost: formula (`=Adj Hrs × Rate`), currency format, black text
+- Rate Source: 9pt, `#555555` gray, source URL or "Regional Index — [row]"
+- Notes: 9pt, `#555555` gray, wrap text
+- Section headers (PRE-PRODUCTION, PRODUCTION, POST-PRODUCTION, DELIVERABLE FINISHING, TALENT, EQUIPMENT & FACILITIES, MUSIC & LICENSING): section header style
+- Per-section subtotal: bold, `#DDE7FF` fill, SUM formula on Cost column
+- BASE PRODUCTION TOTAL: bold, `#DDE7FF` fill
+- Overhead section: percentage × base total, formula
+- GRAND TOTAL: 12pt bold, `#D4EDDA` green fill
+- USD equivalent: 10pt bold, `#FFF8E1` amber fill
+- Footer notes: verification warnings, rate methodology
+- Warning rows: `#FFF3CD` yellow fill for unverified rates
+
+**Column widths:** A=14, B=18, C=36, D=10, E=14, F=16, G=28, H=28
+
+### Tab 7: Talent & Usage (ads only)
+
+**Columns:** `Role | Talent Type | Session Days | Session Fee ([symbol]) | Usage Scope | Usage Period | Usage Multiplier | Usage Fee ([symbol]) | P&H % | Total ([symbol])`
 
 **Formatting rules:**
 - Same row banding and border rules as other tabs
-- Session Fee, Usage Multiplier: blue text (inputs)
+- Session Days: blue text (from schedule)
+- Session Fee, Usage Multiplier: blue text (researched inputs)
 - Usage Fee, Total: formula, currency format
 - Total row: bold, `#D4EDDA` green fill
 - Footer notes (multiple rows): 9pt, explain union status, usage terms, renewal info
 - Warning row: `#FFF3CD` yellow fill for items requiring verification
 
-### Tab 7: Deliverable Matrix (ads only)
+### Tab 8: Deliverable Matrix (ads only)
 
 **Columns:** `Del. ID | Script | Length | Aspect Ratio | Platform | Edit (hrs) | Color (hrs) | Sound (hrs) | Graphics (hrs) | QC (hrs) | Total Hrs | Rate ([symbol]/hr) | Total Finishing ([symbol])`
 
@@ -217,6 +272,7 @@ Rows 54–59: Source citations (alternate row banding)
 - Rate: blue text, currency format
 - Total Finishing: formula, currency format
 - Grand total: bold, `#D4EDDA` green fill
+- All deliverable manhours must also appear in the Schedule tab under Deliverable Finishing phase
 - Footer note: explains what finishing covers vs. what's in the Manhours tab
 
 ---
@@ -224,9 +280,9 @@ Rows 54–59: Source citations (alternate row banding)
 ## Formula Rules
 
 - **Never hardcode calculated values.** All totals, subtotals, adjusted hours, and costs must be Excel formulas.
-- **Cross-sheet references**: Summary tab pulls totals from other tabs (e.g., `='2 - Asset Breakdown'!K45`). Label these clearly.
+- **Cross-sheet references**: Summary tab pulls totals from the Budget tab (e.g., `='6 - Budget'!F45`). Budget tab references Manhours tab for adjusted hours. Label all cross-references clearly.
 - **Adjustment formulas**: `=BaseHrs * [manhour_adjustment_factor]` — use the literal factor (e.g., `*1.3`), not a cell reference to a hidden config.
-- **Cost formulas**: `=AdjHrs * Rate` per line item.
+- **Cost formulas**: `=AdjHrs * Rate` per line item — **only in the Budget tab and ad-specific tabs (Talent & Usage, Deliverable Matrix).**
 - **SUM formulas**: All subtotals and grand totals use `=SUM(range)`, never hardcoded sums.
 - **Percentage overheads**: `=Subtotal * 0.12` (or whatever %), with the percentage visible in the row label.
 
@@ -236,6 +292,7 @@ Rows 54–59: Source citations (alternate row banding)
 
 Before delivering any bid spreadsheet, verify:
 
+### Visual & Formatting
 - [ ] Every tab title row is merged full-width, dark navy fill, white bold text
 - [ ] Column headers are dark navy fill, white bold text, centered, wrap text
 - [ ] Freeze panes set on every tab (below headers)
@@ -252,3 +309,14 @@ Before delivering any bid spreadsheet, verify:
 - [ ] Shot List has script-colored badges if multi-script/episodic
 - [ ] Column widths are set (not default) — no truncated text, no excessive whitespace
 - [ ] Row heights are adequate for wrapped text (set explicitly where needed)
+
+### Schedule-First Integrity
+- [ ] Asset Breakdown tab has NO rate or cost columns
+- [ ] Shot List tab has NO rate or cost columns
+- [ ] Manhours tab has NO rate or cost columns
+- [ ] Every Budget tab row has a Schedule Ref pointing to a real Schedule/Manhours entry
+- [ ] No Budget row exists without manhour or talent requirement backing
+- [ ] Budget grand total = sum of schedule-derived costs + overhead percentages
+- [ ] Manhours tab total matches the sum implied by the Schedule tab
+- [ ] Summary tab cost cells are cross-sheet references to the Budget tab, not hardcoded
+- [ ] Tab order is: Summary → Schedule → Manhours → Asset Breakdown → Shot List → Budget → (ad tabs)

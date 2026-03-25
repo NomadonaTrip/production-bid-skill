@@ -4,7 +4,9 @@
       "WebSearch",
       "Bash(pip install:*)",
       "Bash(python3:*)",
-      "WebFetch(domain:amawonda.com)"
+      "WebFetch(domain:amawonda.com)",
+      "Bash(chmod -R u+w /mnt/e/TOOLMAKER/AGENTIC_AI/Production_Bid/output/)",
+      "Bash(rm -f /mnt/e/TOOLMAKER/AGENTIC_AI/Production_Bid/output/AmaWonda_Natural_Spices_Production_Bid.xlsx)"
     ]
   }
 }

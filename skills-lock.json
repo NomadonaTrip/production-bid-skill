@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "production-bid": {
+      "source": "/mnt/e/TOOLMAKER/AGENTIC_AI/Production_Bid/production-bid",
+      "sourceType": "local",
+      "computedHash": "0148af318f3cdeb5812096b9c1635873b98dd4b1023406d705796c224bfdd45f"
+    }
+  }
+}

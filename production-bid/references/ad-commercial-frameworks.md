@@ -303,22 +303,22 @@ The AICP form is the industry-standard bid structure for commercials. Map skill 
 
 | AICP Section | Category | Maps to Skill Step |
 |-------------|----------|-------------------|
-| A | Pre-Production Crew | Step 7 (Manhours — Pre-production) |
-| B | Shooting Crew | Step 7 (Manhours — Production) |
-| C | Prep & Wrap Expenses | Step 4C (Ad Asset Breakdown) |
-| D | Location Expenses | Step 4C (Environments) |
-| E | Props, Wardrobe & Animals | Step 4C (Props, Wardrobe) |
-| F | Studio Costs | Step 4C (Environments) |
-| G–H | Art Department Labor & Expenses | Step 7 (Manhours) |
-| I | Equipment Rental | Step 6B (Rate Research) |
-| J | Capture / Media | Step 4C |
-| K | Miscellaneous Production | Step 9 (Contingency) |
-| L | Director / Creative Fees | Step 4C (Above the Line) |
-| M | Insurance | Step 9 (Contingency) |
-| N | Talent (session + usage) | Step 4C (Talent) — Part 3 of this file |
-| Q | Post-Production / Editorial | Step 7 (Manhours — Post) |
-| R | Social Media Content Pulls | Step 4C (Deliverable Matrix) — Part 5 of this file |
-| S | Music / Sound Design | Step 4C — Part 6 of this file |
-| T | Finishing (color, online, mastering) | Step 7 (Manhours — Post) |
-| W | Editorial Labor & Creative Fees | Step 7 (Manhours — Post) |
-| X | VFX / Animation / Design | Step 4 (Animation Asset Breakdown) or Step 4C |
+| A | Pre-Production Crew | Step 4L/4C (Dept Requirements) → Step 6 (Schedule) → Step 8 (Budget) |
+| B | Shooting Crew | Step 4L/4C (Dept Requirements) → Step 6 (Schedule) → Step 8 (Budget) |
+| C | Prep & Wrap Expenses | Step 4C (Ad Requirements) → Step 8 (Budget) |
+| D | Location Expenses | Step 4C (Environments) → Step 8 (Budget) |
+| E | Props, Wardrobe & Animals | Step 4C (Props, Wardrobe) → Step 8 (Budget) |
+| F | Studio Costs | Step 4C (Environments) → Step 8 (Budget) |
+| G–H | Art Department Labor & Expenses | Step 4L (Dept Requirements) → Step 6 (Schedule) → Step 8 (Budget) |
+| I | Equipment Rental | Step 4L (Equipment Requirements) → Step 7 (Rate Research) → Step 8 (Budget) |
+| J | Capture / Media | Step 4C → Step 8 (Budget) |
+| K | Miscellaneous Production | Step 8F (Overhead & Contingency) |
+| L | Director / Creative Fees | Step 4C (Above the Line) → Step 6 (Schedule) → Step 8 (Budget) |
+| M | Insurance | Step 8F (Overhead & Contingency) |
+| N | Talent (session + usage) | Step 4C (Talent Requirements) → Step 7D (Talent Rates) → Step 8B (Talent Costs) |
+| Q | Post-Production / Editorial | Step 4L/4C (Post Requirements) → Step 6 (Schedule) → Step 8 (Budget) |
+| R | Social Media Content Pulls | Step 4C (Deliverable Matrix) → Step 8D (Deliverable Costs) |
+| S | Music / Sound Design | Step 4C (Music Requirements) → Step 8E (Music Costs) |
+| T | Finishing (color, online, mastering) | Step 4C (Deliverable Requirements) → Step 6 (Schedule) → Step 8 (Budget) |
+| W | Editorial Labor & Creative Fees | Step 4L (Post Requirements) → Step 6 (Schedule) → Step 8 (Budget) |
+| X | VFX / Animation / Design | Step 4 (Asset Breakdown) → Step 5 (Shots) → Step 6 (Schedule) → Step 8 (Budget) |
